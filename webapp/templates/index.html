@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamVerse | Adaptive Streaming</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b16;
+    --panel: #111729;
+    --panel2: #151d32;
+    --border: rgba(255,255,255,0.08);
+    --text: #f5f7ff;
+    --muted: #929bb3;
+    --blue: #6685ff;
+    --purple: #a879ff;
+    --cyan: #48d9e8;
+    --green: #37d69b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 0%, #20214b 0%, transparent 35%),
+        radial-gradient(ellipse at 90% 30%, #142c4c 0%, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,11,22,0.75);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    background: linear-gradient(135deg, #6685ff, #a879ff);
+    box-shadow: 0 0 25px #6685ff55;
+}
+
+.brand span { color: #a78bfa; }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.live {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; transform: scale(.75); }
+}
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5% 55px;
+}
+
+.heading {
+    margin-bottom: 26px;
+}
+
+.heading .eyebrow {
+    color: #9b91ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.heading h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 9px 0;
+    letter-spacing: -1.3px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.section-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+}
+
+.video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, .8fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.video-card, .ai-card, .metric-card, .chart-card, .system-card {
+    background: linear-gradient(145deg, #151d32, #101626);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px #00000020;
+}
+
+.video-top {
+    padding: 17px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.video-top strong { font-size: 13px; }
+
+.video-tag {
+    color: #c4b5fd;
+    background: #8b5cf622;
+    border: 1px solid #8b5cf644;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.player-wrap {
+    background: #03050a;
+    padding: 12px;
+    position: relative;
+}
+
+video {
+    width: 100%;
+    display: block;
+    max-height: 470px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 11px;
+    background: #03050a;
+}
+
+.video-info {
+    padding: 17px 20px 20px;
+}
+
+.video-info h2 {
+    font-size: 18px;
+    margin: 0 0 7px;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.ai-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 90% 0%, #7655d533, transparent 40%),
+        linear-gradient(145deg, #191d3c, #111729);
+}
+
+.ai-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-heading h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.ai-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: #8b5cf622;
+}
+
+.ai-sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.ai-status {
+    margin: 30px 0 24px;
+}
+
+.ai-status small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.ai-status h2 {
+    font-size: 35px;
+    margin: 9px 0;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #8aa4ff, #c09aff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.quality-pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 8px 13px;
+    background: #37d69b20;
+    border: 1px solid #37d69b55;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ai-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+.ai-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ai-bottom div { display: flex; flex-direction: column; gap: 6px; }
+.ai-bottom small { color: var(--muted); font-size: 10px; }
+.ai-bottom strong { font-size: 14px; }
+
+.metrics-section { margin-top: 28px; }
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.metric-card {
+    padding: 19px;
+    position: relative;
+    transition: transform .2s, border-color .2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    border-color: #8295ff66;
+}
+
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metric-top span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.metric-icon {
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.blue { background: #6685ff22; }
+.purple { background: #a879ff22; }
+.cyan { background: #48d9e822; }
+.green { background: #37d69b22; }
+
+.metric-value {
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 17px;
+    letter-spacing: -1px;
+}
+
+.metric-unit {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.metric-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.chart-card, .system-card { padding: 21px; }
+
+.card-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+canvas {
+    width: 100%;
+    height: 175px;
+    display: block;
+    margin-top: 18px;
+}
+
+.system-row {
+    margin-top: 23px;
+}
+
+.system-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.system-line span { color: var(--muted); }
+
+.progress {
+    height: 7px;
+    border-radius: 20px;
+    background: #293148;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #6685ff, #a879ff);
+    transition: width .5s;
+}
+
+.system-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 9px;
+}
+
+footer {
+    text-align: center;
+    color: #66718b;
+    font-size: 10px;
+    padding: 27px 10px;
+    border-top: 1px solid var(--border);
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 20;
+    padding: 15px 20px;
+    border-radius: 13px;
+    background: #202b47;
+    border: 1px solid #8295ff66;
+    box-shadow: 0 12px 35px #0008;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(15px);
+    pointer-events: none;
+    transition: .3s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 850px) {
+    .video-layout, .lower-grid { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 500px) {
+    header { padding: 0 4%; }
+    main { padding: 25px 4%; }
+    .brand { font-size: 17px; }
+    .metric-grid { gap: 9px; }
+    .metric-card { padding: 14px; }
+    .metric-value { font-size: 22px; }
+    .header-right { gap: 7px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">▶</div>
+        STREAM<span>VERSE</span>
+    </div>
+
+    <div class="header-right">
+        <div class="live">
+            <div class="live-dot"></div>
+            LIVE MONITORING
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <div class="heading">
+        <div class="eyebrow">INTELLIGENT STREAMING TECHNOLOGY</div>
+        <h1>Your Streaming, <span style="color:#a78bfa">Optimized Intelligently.</span></h1>
+        <p>Real-time network intelligence with machine learning powered adaptive video quality.</p>
+    </div>
+
+    <div class="section-label">STREAMING EXPERIENCE</div>
+
+    <section class="video-layout">
+
+        <div class="video-card">
+            <div class="video-top">
+                <strong>▶ &nbsp; NOW PLAYING</strong>
+                <span class="video-tag">ADAPTIVE STREAMING</span>
+            </div>
+
+            <div class="player-wrap">
+                <video id="videoPlayer" controls playsinline>
+                    Your browser does not support video playback.
+                </video>
+            </div>
+
+            <div class="video-info">
+                <h2>Adaptive Cinema Experience</h2>
+                <p>Your video quality is automatically selected by the ML model according to real-time network conditions.</p>
+            </div>
+        </div>
+
+        <div class="ai-card">
+            <div>
+                <div class="ai-heading">
+                    <h3>NETWORK INTELLIGENCE</h3>
+                    <div class="ai-icon">✧</div>
+                </div>
+
+                <div class="ai-sub">Machine learning network prediction</div>
+
+                <div class="ai-status">
+                    <small>DETECTED NETWORK CONDITION</small>
+                    <h2 id="prediction">ANALYZING</h2>
+                    <span class="quality-pill" id="quality">WAITING FOR MODEL</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="ai-divider"></div>
+                <div class="ai-bottom">
+                    <div>
+                        <small>VIDEO QUALITY</small>
+                        <strong id="qualityDetail">--</strong>
+                    </div>
+                    <div>
+                        <small>MONITORING</small>
+                        <strong style="color:#37d69b">ACTIVE ●</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="metrics-section">
+        <div class="section-label">LIVE NETWORK INTELLIGENCE</div>
+
+        <div class="metric-grid">
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>AVERAGE LATENCY</span>
+                    <div class="metric-icon blue">◷</div>
+                </div>
+                <div class="metric-value" id="avgLatency">-- <span class="metric-unit">ms</span></div>
+                <div class="metric-note">Network response time</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>NETWORK JITTER</span>
+                    <div class="metric-icon purple">〰</div>
+                </div>
+                <div class="metric-value" id="jitter">-- <span class="metric-unit">ms</span></div>
+                <div class="metric-note">Latency variation</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>PACKET LOSS</span>
+                    <div class="metric-icon cyan">⇧</div>
+                </div>
+                <div class="metric-value" id="packetLoss">-- <span class="metric-unit">%</span></div>
+                <div class="metric-note">Lost network packets</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span>MAX LATENCY</span>
+                    <div class="metric-icon green">⌁</div>
+                </div>
+                <div class="metric-value" id="maxLatency">-- <span class="metric-unit">ms</span></div>
+                <div class="metric-note">Maximum measured delay</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="lower-grid">
+
+        <div class="chart-card">
+            <div class="card-title">Network Performance</div>
+            <div class="card-subtitle">Live average latency history</div>
+            <canvas id="latencyChart"></canvas>
+        </div>
+
+        <div class="system-card">
+            <div class="card-title">System Performance</div>
+            <div class="card-subtitle">Live CPU and memory utilization</div>
+
+            <div class="system-row">
+                <div class="system-line">
+                    <strong>CPU USAGE</strong>
+                    <span id="cpuText">--%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill" id="cpuBar"></div>
+                </div>
+            </div>
+
+            <div class="system-row">
+                <div class="system-line">
+                    <strong>RAM USAGE</strong>
+                    <span id="ramText">--%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill" id="ramBar"></div>
+                </div>
+                <div class="system-note" id="ramDetails">Collecting memory information...</div>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    STREAMVERSE &nbsp; • &nbsp; ML-BASED ADAPTIVE VIDEO STREAMING SYSTEM
+    <br><br>
+    Intelligent network monitoring · Automatic quality optimization
+</footer>
+
+<div class="toast" id="toast">Video quality updated</div>
+
+<script>
+let currentQuality = "";
+let monitoring = false;
+let latencyHistory = [];
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+function displayValue(id, value, unit) {
+    document.getElementById(id).innerHTML =
+        Number(value).toFixed(2) +
+        ' <span class="metric-unit">' + unit + '</span>';
+}
+
+function analyzeNetwork() {
+    fetch("/predict")
+    .then(response => {
+        if (!response.ok) throw new Error("Network request failed");
+        return response.json();
+    })
+    .then(data => {
+        const m = data.metrics;
+
+        document.getElementById("prediction").innerText =
+            data.prediction || "UNKNOWN";
+
+        document.getElementById("quality").innerText =
+            (data.quality || "unknown").toUpperCase() + " QUALITY";
+
+        const qualityLabels = {
+            high: "1080p · HIGH",
+            medium: "720p · MEDIUM",
+            low: "480p · LOW"
+        };
+
+        document.getElementById("qualityDetail").innerText =
+            qualityLabels[data.quality] || data.quality;
+
+        displayValue("avgLatency", m.avg_latency_ms, "ms");
+        displayValue("jitter", m.jitter_ms, "ms");
+        displayValue("packetLoss", m.packet_loss_percent, "%");
+        displayValue("maxLatency", m.max_latency_ms, "ms");
+
+        latencyHistory.push(Number(m.avg_latency_ms));
+        if (latencyHistory.length > 20) latencyHistory.shift();
+        drawChart();
+
+        if (data.quality !== currentQuality) {
+            switchVideo(data.quality);
+            currentQuality = data.quality;
+        }
+    })
+    .catch(error => {
+        document.getElementById("prediction").innerText = "OFFLINE";
+        document.getElementById("quality").innerText = "NETWORK ERROR";
+        console.error("Network analysis error:", error);
+    });
+}
+
+function switchVideo(quality) {
+    const video = document.getElementById("videoPlayer");
+    const currentTime = video.currentTime;
+    const wasPlaying = !video.paused;
+    const newSource = "/video/" + quality + ".mp4";
+
+    if (video.getAttribute("src") === newSource) return;
+
+    video.onloadedmetadata = null;
+    video.onerror = null;
+
+    video.onloadedmetadata = function() {
+        video.currentTime = Math.min(
+            currentTime,
+            Math.max(0, video.duration - 0.1)
+        );
+
+        showToast("✦ Quality automatically changed to " + quality.toUpperCase() + " quality");
+
+        if (wasPlaying) {
+            video.play().catch(() => {
+                console.log("Press play to resume video.");
+            });
+        }
+    };
+
+    video.onerror = function() {
+        console.error("Failed to load video:", newSource);
+        showToast("Video loading failed");
+    };
+
+    video.src = newSource;
+    video.load();
+}
+
+function updateSystemMetrics() {
+    fetch("/system_metrics")
+    .then(response => {
+        if (!response.ok) throw new Error("System metrics request failed");
+        return response.json();
+    })
+    .then(data => {
+        document.getElementById("cpuText").innerText =
+            data.cpu_percent + "%";
+
+        document.getElementById("ramText").innerText =
+            data.ram_percent + "%";
+
+        document.getElementById("cpuBar").style.width =
+            Math.min(100, Math.max(0, data.cpu_percent)) + "%";
+
+        document.getElementById("ramBar").style.width =
+            Math.min(100, Math.max(0, data.ram_percent)) + "%";
+
+        document.getElementById("ramDetails").innerText =
+            data.ram_used_gb + " GB used · " +
+            data.ram_available_gb + " GB available · " +
+            data.ram_total_gb + " GB total";
+    })
+    .catch(error => {
+        document.getElementById("ramDetails").innerText =
+            "Unable to collect system information.";
+        console.error(error);
+    });
+}
+
+function drawChart() {
+    const canvas = document.getElementById("latencyChart");
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = 175 * dpr;
+
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const width = rect.width;
+    const height = 175;
+    const values = latencyHistory;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const max = Math.max(100, ...values) * 1.2;
+    const left = 35;
+    const right = width - 10;
+    const top = 12;
+    const bottom = height - 25;
+
+    ctx.font = "10px Inter";
+    ctx.fillStyle = "#929bb3";
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = top + (bottom - top) * i / 4;
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+
+        ctx.fillText(
+            (max * (4 - i) / 4).toFixed(0),
+            2,
+            y + 4
+        );
+    }
+
+    if (values.length < 1) return;
+
+    const points = values.map((value, index) => ({
+        x: values.length === 1
+            ? (left + right) / 2
+            : left + (right - left) * index / (values.length - 1),
+        y: bottom - (value / max) * (bottom - top)
+    }));
+
+    const gradient = ctx.createLinearGradient(0, top, 0, bottom);
+    gradient.addColorStop(0, "rgba(102,133,255,0.35)");
+    gradient.addColorStop(1, "rgba(102,133,255,0)");
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, bottom);
+    points.forEach(point => ctx.lineTo(point.x, point.y));
+    ctx.lineTo(points[points.length - 1].x, bottom);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.beginPath();
+    points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+    });
+
+    ctx.strokeStyle = "#8295ff";
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    points.forEach(point => {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#b8c5ff";
+        ctx.fill();
+    });
+}
+
+function startMonitoring() {
+    if (monitoring) return;
+    monitoring = true;
+
+    analyzeNetwork();
+    updateSystemMetrics();
+
+    setInterval(analyzeNetwork, 15000);
+    setInterval(updateSystemMetrics, 5000);
+}
+
+window.addEventListener("resize", drawChart);
+window.onload = startMonitoring;
+</script>
+
+</body>
+</html>

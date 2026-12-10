@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template_string, send_from_directory, jsonify
+from flask import Flask, render_template, render_template_string, send_from_directory, jsonify
 import os
 import subprocess
 import joblib
@@ -333,7 +333,7 @@ window.onload = startMonitoring;
 
 @app.route("/")
 def home():
-    return render_template_string(HTML_PAGE)
+    return render_template("index.html")
 
 
 @app.route("/predict")
