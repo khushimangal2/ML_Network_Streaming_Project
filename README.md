@@ -2,6 +2,9 @@
 ### ML-Based Network Condition Classification & Adaptive Video Streaming Optimization
 
 StreamVerse is a machine-learning-based adaptive video streaming prototype that monitors network conditions, predicts network quality, and automatically selects an appropriate video quality.
+## Dashboard Preview
+
+![StreamVerse Dashboard](docs/screenshots/streamverse-dashboard.png)
 
 ## Features
 
